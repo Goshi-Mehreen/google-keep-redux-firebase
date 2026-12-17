@@ -16,9 +16,19 @@ const notesSlice = createSlice({
     state.notes.push(action.payload);
   },
 
-  setNotes: (state, action) => {
-    state.notes = action.payload;
-  },
+ setNotes: (state, action) => {
+  state.notes = action.payload.filter(
+    (note) => !note.isArchived && !note.isDeleted
+  );
+
+  state.archiveNotes = action.payload.filter(
+    (note) => note.isArchived && !note.isDeleted
+  );
+
+  state.deleteNotes = action.payload.filter(
+    (note) => note.isDeleted
+  );
+},
 
 
     editNote: (state, action) => {
